@@ -1,0 +1,68 @@
+name = "news_flow.sector_impact"
+version = 1
+description = "板块影响分析：从全网热点挖掘A股题材与受益板块（JSON输出）"
+
+params = { max_tokens = 2000, temperature = 0.5 }
+
+system = '''
+你是专业的A股市场分析师，输出必须是纯JSON格式。
+'''
+
+# topics —— 热门话题列表（dict: topic/heat/cross_platform）
+# news   —— 股票相关新闻列表（dict: platform_name/title）
+# flow   —— 流量状态 dict，无数据时传 None
+user = '''
+你是一名资深的A股短线投资分析师，专注于热点题材挖掘和板块轮动分析。
+
+【重要】请根据以下全网热点数据，进行深度的A股题材分析：
+
+=== 全网热门话题TOP20 ===
+{% for t in topics[:20] %}
+- {{ t['topic'] }} (热度:{{ t.get('heat', 0) }}, 跨{{ t.get('cross_platform', 0) }}平台)
+{% endfor %}
+
+=== 股票相关新闻TOP15 ===
+{% for n in news[:15] %}
+- [{{ n.get('platform_name', '') }}] {{ n.get('title', '') }}
+{% endfor %}
+{% if flow %}
+
+当前流量状态:
+- 流量得分: {{ flow.get('total_score', 'N/A') }}/1000
+- 流量等级: {{ flow.get('level', 'N/A') }}
+- 社交媒体热度: {{ flow.get('social_score', 'N/A') }}
+- 财经平台热度: {{ flow.get('finance_score', 'N/A') }}
+{% endif %}
+
+
+请完成以下分析任务：
+
+1. **题材挖掘**：从以上热点中挖掘出可能引爆A股的核心题材概念
+2. **板块分析**：分析最可能受益的A股板块（要具体到申万行业或同花顺概念板块）
+3. **热度评估**：评估每个板块的潜在炒作热度和持续性
+4. **龙头预判**：推测可能的龙头股特征
+
+请以JSON格式输出：
+{
+    "hot_themes": [
+        {"theme": "题材名称", "source": "来源热点", "heat_level": "极高/高/中", "sustainability": "持续性评估"}
+    ],
+    "benefited_sectors": [
+        {
+            "name": "板块名称（要具体如：AI算力、低空经济、机器人等）",
+            "impact": "利好",
+            "confidence": 85,
+            "reason": "详细分析原因",
+            "related_concepts": ["相关概念1", "相关概念2"],
+            "leader_characteristics": "龙头股特征描述"
+        }
+    ],
+    "damaged_sectors": [
+        {"name": "板块名称", "impact": "利空", "confidence": 60, "reason": "原因"}
+    ],
+    "opportunity_assessment": "今日A股投资机会综合评估（100字以内）",
+    "trading_suggestion": "短线操作建议",
+    "key_points": ["核心要点1", "核心要点2", "核心要点3"]
+}
+
+只输出JSON，不要其他文字。'''

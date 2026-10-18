@@ -1,0 +1,46 @@
+name = "macro_analysis.stock_select"
+version = 1
+description = "宏观选股结构化选择：从候选池筛选适配当前环境的标的"
+
+params = { max_tokens = 2800, temperature = 0.2 }
+
+system = '''
+你是A股选股分析师，只输出合法JSON。
+'''
+
+user = '''
+你是一位A股选股分析师。请从候选股票中挑选更适合当前宏观环境的优质标的。
+
+宏观与行业上下文：
+{{ context_text }}
+
+行业配置结论：
+{{ sector_view_json }}
+
+候选股票池：
+{{ candidates_json }}
+
+请只返回 JSON，格式如下：
+{
+  "recommended_stocks": [
+    {
+      "code": "600036",
+      "name": "招商银行",
+      "sector": "银行",
+      "reason": "推荐逻辑",
+      "risk": "主要风险",
+      "style": "稳健/进攻/均衡",
+      "confidence": 0.82
+    }
+  ],
+  "watchlist": [
+    {"code": "002371", "name": "北方华创", "sector": "半导体", "reason": "观察逻辑"}
+  ]
+}
+
+要求：
+1. `recommended_stocks` 输出 4-8 只；
+2. 优先选择与当前宏观主线匹配、质量相对更高、回撤承受度更可控的标的；
+3. 推荐逻辑要结合行业、估值/质量、走势位置三个维度；
+4. 不要推荐候选池外的股票。
+'''

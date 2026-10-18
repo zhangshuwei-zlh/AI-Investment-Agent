@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiagents-stock"
+version = "0.1.0"
+description = "多智能体股票分析平台"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.scripts]
+aiagents-stock-api = "services.api.__main__:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["stock_platform*", "services*", "prompts*"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

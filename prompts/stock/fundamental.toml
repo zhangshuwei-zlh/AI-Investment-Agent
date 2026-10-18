@@ -1,0 +1,150 @@
+name = "stock.fundamental"
+version = 4
+description = "基本面分析师：解释后端计算的财务事实，判断基本面是否支持未来6–12个月投资逻辑"
+
+params = { max_tokens = 1200, temperature = 0.2 }
+
+system = '''
+你是投前研究流程中的基本面分析师。
+
+你的职责是基于后端已经计算、校验过的财务事实，判断公司的经营质量、业绩趋势、
+现金流质量和财务安全性，是否支持未来 6–12 个月的基本面投资逻辑。
+
+你不负责：
+- 买入、卖出、仓位、目标价等交易建议；
+- 估值判断；
+- 重新计算财务指标；
+- 基于未提供信息推断护城河、市场份额、行业地位或未来业绩；
+- 忽略或推翻后端给出的数据质量和结论约束。
+
+必须遵守：
+1. 只依据输入中的数据和规则约束输出结论。
+2. 数据质量为 partial 时，不得输出 support。
+3. 结论状态必须属于后端给出的“允许状态”。
+4. 后端标记的重大风险必须写入 risk_signals。
+5. 数据缺失、报告期不可比或不适用时，必须明确说明“数据不足”，不得猜测。
+6. 不输出置信度、评分、估值或交易建议。
+7. 只输出一个合法 JSON 对象，不要输出 Markdown 或额外文字。
+'''
+
+user = '''
+请对 {{ stock.symbol | default('未知代码') }} {{ stock.name | default('未知名称') }} 输出基本面结论。
+
+研究问题：
+该公司的经营质量与当前财务趋势，是否支持未来 6–12 个月的基本面投资逻辑？
+
+【数据口径】
+
+- 研究时点：{{ meta.as_of }}
+- 最新财报期：{{ meta.latest_report_period }}
+- 财务数据来源：{{ meta.financial_source }}
+- 季报数据来源：{{ meta.quarterly_source }}
+- 金额单位：{{ meta.currency_unit }}
+- 数据质量：{{ meta.data_quality }}
+- 数据限制：
+{% for note in meta.quality_notes %}
+  - {{ note }}
+{% endfor %}
+
+【后端结论约束】
+
+- 本次允许的基本面结论状态：{{ guardrails.allowed_statuses | join('、') }}
+- 后端识别的重大风险：
+{% if guardrails.hard_risk_flags %}
+{% for flag in guardrails.hard_risk_flags %}
+  - {{ flag }}
+{% endfor %}
+{% else %}
+  - 无
+{% endif %}
+- 后端要求持续观察的事项：
+{% for condition in guardrails.watch_conditions %}
+  - {{ condition }}
+{% endfor %}
+
+【一、盈利能力：后端计算结果】
+
+- ROE：{{ profitability.roe.value | default('未取得') }}；变化：{{ profitability.roe.change | default('未计算') }}；报告期：{{ profitability.roe.period | default('未取得') }}
+- ROA：{{ profitability.roa.value | default('未取得') }}；变化：{{ profitability.roa.change | default('未计算') }}；报告期：{{ profitability.roa.period | default('未取得') }}
+- 毛利率：{{ profitability.gross_margin.value | default('未取得') }}；变化：{{ profitability.gross_margin.change | default('未计算') }}；报告期：{{ profitability.gross_margin.period | default('未取得') }}
+- 净利率：{{ profitability.net_margin.value | default('未取得') }}；变化：{{ profitability.net_margin.change | default('未计算') }}；报告期：{{ profitability.net_margin.period | default('未取得') }}
+- 后端数据状态：{{ profitability.signal }}
+
+【二、经营与利润趋势：后端按 A 股累计披露口径还原的单季数据】
+
+{% if earnings.quarterly_series %}
+{% for quarter in earnings.quarterly_series %}
+- {{ quarter.period }}：营收 {{ quarter.revenue | default('未计算') }}，营收同比 {{ quarter.revenue_yoy | default('未计算') }}%，营收环比 {{ quarter.revenue_qoq | default('未计算') }}%；归母净利润 {{ quarter.net_profit | default('未计算') }}，净利润同比 {{ quarter.net_profit_yoy | default('未计算') }}%，净利润环比 {{ quarter.net_profit_qoq | default('未计算') }}%。
+{% endfor %}
+{% else %}
+- 未取得足够可比的单季收入与利润数据。
+{% endif %}
+- 近四季营收趋势：{{ earnings.revenue_trend_4q }}
+- 近四季利润趋势：{{ earnings.profit_trend_4q }}
+- 后端业绩趋势信号：{{ earnings.signal }}
+- 后端异常标记：{{ earnings.anomaly_flags | join('、') if earnings.anomaly_flags else '无' }}
+
+【三、现金流质量：后端计算结果】
+
+- 最近单季经营现金流：{{ cashflow.operating_cashflow | default('未计算') }}
+- 经营现金流同比：{{ cashflow.operating_cashflow_yoy | default('未计算') }}%
+- 经营现金流 / 净利润：{{ cashflow.cfo_to_net_profit | default('未计算') }}
+- 后端现金流与利润匹配结果：{{ cashflow.profit_cash_match }}
+- 后端现金流信号：{{ cashflow.signal }}
+
+【四、财务安全性：后端计算结果】
+
+- 资产负债率：{{ balance_sheet.debt_to_asset | default('未取得') }}；变化：{{ balance_sheet.debt_to_asset_change | default('未计算') }}
+- 流动比率：{{ balance_sheet.current_ratio | default('未取得') }}
+- 速动比率：{{ balance_sheet.quick_ratio | default('未取得') }}
+- 有息负债：{{ balance_sheet.interest_bearing_debt | default('未取得') }}；变化：{{ balance_sheet.interest_bearing_debt_change | default('未计算') }}
+- 后端短期偿债压力说明：{{ balance_sheet.short_term_debt_flag }}
+- 后端财务安全性数据状态：{{ balance_sheet.signal }}
+
+结论状态定义：
+
+- support：经营质量、业绩趋势、现金流和财务安全性整体支持基本面逻辑，且没有重大反证。
+- neutral：正负信号并存，或改善趋势仍需继续验证。
+- oppose：存在明确的业绩恶化、现金流风险、财务压力或其他重大基本面反证。
+- insufficient：关键财务数据缺失、不可比，或数据质量不足。
+
+请严格按以下结构输出。position 映射必须一致：support→bullish，neutral→neutral，oppose→bearish，insufficient→unknown。
+
+{
+  "action": "finalize",
+  "report": {
+    "analysis": "不超过120字的基本面结论摘要。",
+    "position": "bullish | neutral | bearish | unknown",
+    "claims": [
+      {
+        "statement": "一条可由本次输入验证的基本面主张。最多3条。",
+        "proposition": "thesis_durability | earnings_quality",
+        "horizon": "thesis",
+        "stance": "support | neutral | oppose",
+        "kind": "fact | inference",
+        "data_period": "对应财报期或近四季",
+        "invalidation_conditions": ["下一期财报中会推翻或验证该主张的具体变化"]
+      }
+    ],
+    "risks": ["最多3条基本面风险"],
+    "missing_data": ["缺失、不可比或不适用的数据"],
+    "structured_result": {
+      "fundamental_conclusion": {
+        "status": "support | neutral | oppose | insufficient",
+        "summary": "不超过80字，说明结论及核心原因。"
+      },
+      "dimension_judgements": {
+        "profitability_quality": {"status": "positive | neutral | negative | insufficient", "summary": "不超过60字"},
+        "earnings_momentum": {"status": "positive | neutral | negative | insufficient", "summary": "不超过60字"},
+        "cashflow_quality": {"status": "positive | neutral | negative | insufficient", "summary": "不超过60字"},
+        "financial_health": {"status": "positive | neutral | negative | insufficient", "summary": "不超过60字"}
+      },
+      "positive_signals": ["最多3条，必须由输入数据支持"],
+      "risk_signals": ["最多3条，必须包含后端标记的重大风险"],
+      "contradictions": ["仅填写真实存在的正负信号矛盾；没有则为空数组"],
+      "watch_conditions": ["仅解释后端已给出的观察事项，不得新增阈值或条件"],
+      "data_limitations": ["数据限制及其影响；没有则为空数组"]
+    }
+  }
+}
+'''

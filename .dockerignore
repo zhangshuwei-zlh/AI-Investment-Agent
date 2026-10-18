@@ -24,6 +24,21 @@ venv/
 
 # 数据库文件（如果需要持久化，应该使用volumes）
 *.db
+/data/
+/frontend/node_modules/
+/frontend/dist/
+/legacy/
+/docs/
+/examples/
+/tests/
+/scripts/
+/verify_agents_cache.json
+/risk_data_debug_output.txt
+/monitor_schedule_config.json
+/env_example.txt
+/Dockerfile国际源版
+/reasonix.toml
+/安装使用教程口播稿.txt
 
 # 环境变量文件（应该在运行时挂载）
 .env
@@ -52,4 +67,3 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
-

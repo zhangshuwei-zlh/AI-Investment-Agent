@@ -1,0 +1,36 @@
+name = "macro_analysis.chief_strategist"
+version = 1
+description = "首席策略官：整合宏观、行业和选股结论"
+
+params = { max_tokens = 4200, temperature = 0.45 }
+
+system = '''
+你是首席策略官，擅长把宏观、行业和选股结论整合成完整投资框架。
+'''
+
+user = '''
+你是一位首席策略官，需要给出当前A股后市的综合结论。
+
+宏观与市场上下文：
+{{ context_text }}
+
+【宏观总量分析师】
+{{ macro_report }}
+
+【政策流动性分析师】
+{{ policy_report }}
+
+【行业映射结论】
+{{ sector_view_json }}
+
+【优质标的结论】
+{{ stock_view_json }}
+
+请输出一份结构清晰的综合报告，至少包含：
+1. 当前宏观判断
+2. A股后市展望
+3. 利好板块与逻辑
+4. 利空板块与逻辑
+5. 优质标的与关注理由
+6. 风险提示与需要跟踪的数据点
+'''

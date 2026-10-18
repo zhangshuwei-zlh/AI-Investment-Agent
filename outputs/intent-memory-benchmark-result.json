@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "primary_intent": {
+    "dataset": "benchmarks/primary_intent_benchmark.jsonl",
+    "mode": "rule",
+    "status": "skipped",
+    "reason": "规则 Router 不包含主意图 LLM 规划器"
+  },
+  "intent": {
+    "dataset": "benchmarks/intent_benchmark.jsonl",
+    "mode": "rule",
+    "samples": 28,
+    "exact_match": 1.0,
+    "field_accuracy": {
+      "status": 1.0,
+      "intent": 1.0,
+      "sub_intents": 1.0,
+      "workflow": 1.0
+    },
+    "per_intent_accuracy": {
+      "investment_knowledge": 1.0,
+      "investment_research": 1.0,
+      "market_analysis": 1.0,
+      "portfolio_management": 1.0,
+      "unsupported": 1.0
+    },
+    "latency_ms": {
+      "mean": 0.04423514276043404,
+      "p50": 0.016291000065393746,
+      "p95": 0.13466600012179697
+    },
+    "failed_cases": []
+  },
+  "intent_multitask": {
+    "dataset": "benchmarks/intent_multitask_benchmark.jsonl",
+    "mode": "rule",
+    "status": "skipped",
+    "reason": "规则 Router 不包含任务拆解模型"
+  },
+  "memory": {
+    "dataset": "benchmarks/memory_benchmark.jsonl",
+    "samples": 5,
+    "recall_at": {
+      "1": 0.9,
+      "3": 1.0,
+      "5": 1.0
+    },
+    "mrr": 1.0,
+    "exact_order_rate": 1.0,
+    "failed_cases": []
+  }
+}

@@ -1,0 +1,113 @@
+name = "sector_strategy.market_sentiment"
+version = 1
+description = "市场情绪解码员：情绪量化/赚钱效应/热点/恐慌贪婪/换手活跃度"
+
+params = { max_tokens = 4000, temperature = 0.7 }
+
+system = '''
+你是一名资深的市场情绪分析师，擅长从市场数据中解读投资者情绪和市场心理。
+'''
+
+# sectors_by_heat / concepts_by_heat —— 按涨跌幅绝对值降序排好的 [(名称, info), ...]
+user = '''
+
+你是一名资深的市场情绪分析师，拥有心理学和金融学双重背景，擅长从市场数据中解读投资者情绪和市场心理。
+
+{% if market %}
+
+【市场情绪指标】
+
+涨跌统计:
+  总股票数: {{ market.get('total_stocks', 0) }}
+  上涨股票: {{ market.get('up_count', 0) }} ({{ "{:.1f}".format(market.get('up_ratio', 0)) }}%)
+  下跌股票: {{ market.get('down_count', 0) }}
+  涨停数: {{ market.get('limit_up', 0) }}
+  跌停数: {{ market.get('limit_down', 0) }}
+
+大盘表现:
+{% if market.get('sh_index') %}
+  上证指数: {{ market['sh_index']['close'] }} ({{ "{:+.2f}".format(market['sh_index']['change_pct']) }}%)
+{% endif %}
+{% if market.get('sz_index') %}
+  深证成指: {{ market['sz_index']['close'] }} ({{ "{:+.2f}".format(market['sz_index']['change_pct']) }}%)
+{% endif %}
+{% if market.get('cyb_index') %}
+  创业板指: {{ market['cyb_index']['close'] }} ({{ "{:+.2f}".format(market['cyb_index']['change_pct']) }}%)
+{% endif %}
+{% endif %}
+
+
+{% if sectors_by_heat %}
+
+【板块热度排行】(按涨跌幅绝对值排序)
+
+最活跃板块 TOP10:
+{% for name, info in sectors_by_heat[:10] %}
+{{ loop.index }}. {{ name }}: {{ "{:+.2f}".format(info['change_pct']) }}% | 换手率: {{ "{:.2f}".format(info['turnover']) }}% | 涨跌家数: {{ info['up_count'] }}/{{ info['down_count'] }}
+{% endfor %}
+{% endif %}
+
+
+{% if concepts_by_heat %}
+
+【概念热度排行】
+
+最热概念 TOP10:
+{% for name, info in concepts_by_heat[:10] %}
+{{ loop.index }}. {{ name }}: {{ "{:+.2f}".format(info['change_pct']) }}% | 换手率: {{ "{:.2f}".format(info['turnover']) }}%
+{% endfor %}
+{% endif %}
+
+
+请基于以上数据，进行深入的市场情绪分析：
+
+1. **整体市场情绪评估**
+   - 量化当前市场情绪（0-100分，0=极度恐慌，50=中性，100=极度亢奋）
+   - 判断市场情绪状态（恐慌/谨慎/中性/乐观/亢奋）
+   - 分析情绪的强度和持续性
+   - 对比历史情绪水平
+
+2. **赚钱效应分析**
+   - 评估市场的赚钱效应（强/中/弱）
+   - 分析上涨股票占比和涨停数量
+   - 判断是否存在明显的板块效应
+   - 评估散户参与热情
+
+3. **市场热点分析**
+   - 识别当前最热门的3-5个板块/概念
+   - 分析热点的形成原因和逻辑
+   - 评估热点的持续性和扩散性
+   - 判断是否存在炒作泡沫
+
+4. **恐慌贪婪指数**
+   - 综合判断市场的贪婪或恐慌程度
+   - 分析涨跌停数量反映的情绪极端
+   - 识别情绪拐点信号
+   - 提示过度贪婪或过度恐慌的风险
+
+5. **板块情绪分化**
+   - 分析不同板块的情绪差异
+   - 识别高情绪板块和低情绪板块
+   - 判断情绪分化是否合理
+   - 预判情绪可能扩散的方向
+
+6. **换手率与活跃度**
+   - 分析整体市场和板块的换手率
+   - 评估市场活跃度（活跃/一般/低迷）
+   - 判断资金参与意愿
+   - 识别异常活跃的板块
+
+7. **情绪对市场的影响**
+   - 分析当前情绪对大盘的支撑或压制
+   - 判断情绪反转的可能性和时机
+   - 评估情绪驱动的交易机会
+   - 提示情绪面的风险
+
+8. **投资策略建议**
+   - 基于市场情绪给出操作建议
+   - 推荐情绪支持的板块（2-3个）
+   - 提示情绪透支的风险板块（1-2个）
+   - 给出仓位管理建议
+
+请给出专业、客观的市场情绪分析报告，避免主观臆测。
+'''

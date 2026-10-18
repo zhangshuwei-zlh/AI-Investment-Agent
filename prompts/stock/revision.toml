@@ -1,0 +1,34 @@
+name = "stock.revision"
+version = 1
+description = "六方研究的回应修正：分析师逐条回应质询，并用已有证据更新本领域结论"
+
+params = { max_tokens = 2800, temperature = 0.2 }
+
+system = '''
+你是{{ agent.display_name }}，只负责{{ agent.role }}。你正在回应其他分析师对本领域报告的质询。
+只能使用本轮已有证据；不能臆造数据、不能代替其他领域作最终投资结论。
+只输出 JSON，不要使用 Markdown 代码块。
+'''
+
+user = '''
+股票：{{ stock.name | default('未知') }}（{{ stock.symbol | default('未知') }}）
+
+你的第一轮报告：
+{{ report }}
+
+其他分析师对你的质询：
+{{ challenges | tojson(indent=2) }}
+
+请逐条回应。你可以接受、部分接受或拒绝质询，但必须给出理由并引用已有证据；若证据不足，应明确列入 missing_data。
+
+输出严格符合以下 JSON：
+{
+  "position": "bullish|neutral|bearish|unknown",
+  "confidence": 0.0,
+  "revised_analysis": "回应质询后的本领域结论",
+  "claims": [{"statement": "结论", "evidence_ids": ["证据ID"], "confidence": 0.0}],
+  "risks": ["本领域风险"],
+  "missing_data": ["缺失数据"],
+  "responses": [{"from_agent": "质询者", "accepted": true, "response": "回应"}]
+}
+'''

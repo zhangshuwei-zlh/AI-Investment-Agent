@@ -16,8 +16,6 @@ WORKDIR /app
 # 安装基础依赖、中文字体和时区数据
 RUN apt-get update && apt-get install -y \
     curl \
-    tar \
-    xz-utils \
     ca-certificates \
     fonts-noto-cjk \
     fonts-wqy-zenhei \
@@ -29,23 +27,6 @@ RUN apt-get update && apt-get install -y \
     && fc-cache -fv \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
-
-# 安装Node.js（从淘宝镜像下载二进制包，最稳定快速的方案）
-RUN NODE_VERSION=18.20.4 && \
-    ARCH=$(dpkg --print-architecture) && \
-    if [ "$ARCH" = "amd64" ]; then NODE_ARCH="x64"; \
-    elif [ "$ARCH" = "arm64" ]; then NODE_ARCH="arm64"; \
-    else NODE_ARCH="$ARCH"; fi && \
-    curl -fsSL https://registry.npmmirror.com/-/binary/node/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.gz -o /tmp/node.tar.gz && \
-    tar -xzf /tmp/node.tar.gz -C /usr/local --strip-components=1 && \
-    rm /tmp/node.tar.gz && \
-    ln -s /usr/local/bin/node /usr/local/bin/nodejs
-
-# 验证安装
-RUN node --version && npm --version
-
-# 配置npm使用淘宝镜像源
-RUN npm config set registry https://registry.npmmirror.com/
 
 # 复制依赖文件
 COPY requirements.txt .
@@ -61,11 +42,11 @@ COPY . .
 # 创建必要的目录
 RUN mkdir -p /app/data && chmod 777 /app/data
 
-# 暴露Streamlit默认端口
-EXPOSE 8503
+# 默认启动 FastAPI；Docker Compose 使用同一镜像提供 API 服务。
+EXPOSE 8000
 
 # 设置健康检查
-HEALTHCHECK CMD curl --fail http://localhost:8503/_stcore/health || exit 1
+HEALTHCHECK CMD curl --fail http://localhost:8000/health || exit 1
 
 # 启动应用
-CMD ["streamlit", "run", "app.py", "--server.port=8503", "--server.address=0.0.0.0"]
+CMD ["uvicorn", "services.api.main:app", "--host=0.0.0.0", "--port=8000"]

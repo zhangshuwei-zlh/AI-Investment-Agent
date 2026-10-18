@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "mode": "mock",
+  "samples": 5,
+  "task_completion_rate": 1.0,
+  "report_structure_rate": 1.0,
+  "latency_ms_mean": 14.663641799779725,
+  "cases": [
+    {
+      "id": "E001",
+      "completed": true,
+      "structure_complete": true,
+      "research_status": "limited_research",
+      "workflow": "full_stock_research",
+      "latency_ms": 24.734124999667984
+    },
+    {
+      "id": "E002",
+      "completed": true,
+      "structure_complete": true,
+      "research_status": "limited_research",
+      "workflow": "full_stock_research",
+      "latency_ms": 20.476749999943422
+    },
+    {
+      "id": "E003",
+      "completed": true,
+      "structure_complete": true,
+      "research_status": "capability_completed",
+      "workflow": "fundamental_quality",
+      "latency_ms": 11.510042000736576
+    },
+    {
+      "id": "E004",
+      "completed": true,
+      "structure_complete": true,
+      "research_status": "capability_completed",
+      "workflow": "event_impact",
+      "latency_ms": 8.509249999406165
+    },
+    {
+      "id": "E005",
+      "completed": true,
+      "structure_complete": true,
+      "research_status": "capability_completed",
+      "workflow": "stock_sentiment",
+      "latency_ms": 8.08804199914448
+    }
+  ],
+  "note": "确定性 Mock 端到端评测；不代表生产模型准确率、行情数据质量或投资收益表现。"
+}

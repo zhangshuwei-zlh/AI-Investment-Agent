@@ -1,0 +1,6 @@
+{"id":"P001","query":"PE是什么，茅台股票怎么样","expected":{"is_multi_task":true,"tasks":[{"intent":"investment_knowledge","entity":null},{"intent":"investment_research","entity":"茅台"}]}}
+{"id":"P002","query":"茅台经营怎么样，现在能买吗？","expected":{"is_multi_task":false,"tasks":[{"intent":"investment_research","entity":"茅台"}]}}
+{"id":"P003","query":"解释一下 ROE，再研究一下 600519。","expected":{"is_multi_task":true,"tasks":[{"intent":"investment_knowledge","entity":null},{"intent":"investment_research","entity":"600519"}]}}
+{"id":"P004","query":"研究茅台，同时看看 A 股市场情绪。","expected":{"is_multi_task":true,"tasks":[{"intent":"investment_research","entity":"茅台"},{"intent":"market_analysis","entity":null}]}}
+{"id":"P005","query":"根据刚才报告，现在能买吗？","inherited_symbol":"600519","session_report":{"kind":"research_report","title":"贵州茅台研究报告","summary":{"conclusion":"当前倾向观望"}},"expected":{"is_multi_task":false,"tasks":[{"intent":"report_follow_up","entity":null}]}}
+{"id":"P006","query":"我持有茅台，成本 1500，现在怎么办？","expected":{"is_multi_task":false,"tasks":[{"intent":"portfolio_management","entity":"茅台"}]}}

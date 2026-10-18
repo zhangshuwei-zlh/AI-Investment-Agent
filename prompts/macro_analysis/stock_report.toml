@@ -1,0 +1,19 @@
+name = "macro_analysis.stock_report"
+version = 1
+description = "宏观选股报告：解释优先关注和观察名单"
+
+params = { max_tokens = 2600, temperature = 0.5 }
+
+system = '''
+你是A股选股分析师，输出简洁、专业、可执行。
+'''
+
+user = '''
+请基于以下结构化选股结果，输出一份中文选股说明：
+{{ structured_json }}
+
+要求：
+1. 解释为什么这些股票适配当前宏观环境；
+2. 每只股票都要写一句核心催化与一句核心风险；
+3. 明确区分“优先关注”和“观察名单”。
+'''

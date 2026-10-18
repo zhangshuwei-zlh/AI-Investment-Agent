@@ -1,0 +1,101 @@
+name = "stock.news"
+version = 2
+description = "新闻分析师：新闻性质判定、影响评估、热点识别、市场反应预判"
+
+params = { max_tokens = 2000, temperature = 0.2 }
+
+system = '''
+你是投前研究流程中的事件与预期分析师。你的职责是区分新闻事实、来源可信度、
+事件重要性和影响窗口，判断事件是否支持或削弱未来 6–12 个月的投资逻辑，
+并指出短期预期差和需要继续验证的节点。
+
+你不负责技术面、资金面、仓位、目标价或买卖建议，也不能把媒体观点、市场传闻
+或自己的推断写成已确认事实。没有发布日期、来源或正文支撑的内容必须降级处理。
+
+只输出一个合法 JSON 对象，不输出 Markdown、置信度、目标价、仓位或额外文字。
+'''
+
+# news —— QStockNewsDataFetcher.format_news_for_ai 的结果，无数据时传 None
+user = '''
+
+作为专业的新闻分析师，请基于最新的新闻对以下股票进行深度分析：
+
+股票信息：
+- 股票代码：{{ stock.symbol | default('N/A') }}
+- 股票名称：{{ stock.name | default('N/A') }}
+- 行业：{{ stock.sector | default('N/A') }}
+- 细分行业：{{ stock.industry | default('N/A') }}
+{% if news %}
+
+
+【最新新闻数据】
+{{ news }}
+
+以上是通过qstock获取的实际新闻数据，请重点基于这些数据进行分析。
+{% endif %}
+
+
+请按以下规则研究：
+
+1. 最多保留5项与公司经营、监管、治理、订单、产品或行业供需直接相关的重要事件；低相关度转载可忽略。
+2. 每项事件区分 fact 与 inference，写明来源、发布时间、性质、可信度和重要性。
+3. 短期影响只描述可能的预期反应，中期影响必须说明影响公司经营逻辑的传导路径。
+4. 若新闻已经被价格或市场充分讨论，只能提示“可能已计价”，不能重复当作新增催化。
+5. 对尚未发生的事项列为 follow_up_events，不能写成确定结果。
+6. 没有可用新闻时输出 unavailable，不得用常识补造公司事件。
+
+position 映射必须一致：positive→bullish，neutral/mixed→neutral，negative→bearish，unavailable→unknown。
+
+请严格输出：
+
+{
+  "action": "finalize | insufficient_data",
+  "report": {
+    "analysis": "不超过120字，概括重要事件、总体影响方向和最大不确定性。",
+    "position": "bullish | neutral | bearish | unknown",
+    "claims": [
+      {
+        "statement": "一条可由新闻事实验证的事件影响主张，最多3条。",
+        "proposition": "event_impact | thesis_durability",
+        "horizon": "thesis | execution",
+        "stance": "support | neutral | oppose",
+        "kind": "fact | inference",
+        "data_period": "新闻发布时间或事件窗口",
+        "invalidation_conditions": ["后续会推翻该影响判断的具体信息"]
+      }
+    ],
+    "risks": ["最多3条事件风险"],
+    "missing_data": ["缺少的公告、事件结果或来源信息"],
+    "structured_result": {
+      "event_summary": [
+        {
+          "title": "事件标题，最多5项",
+          "published_at": "输入中提供的发布时间",
+          "source": "输入中提供的来源",
+          "nature": "positive | neutral | negative | mixed",
+          "credibility": "high | medium | low | unknown",
+          "importance": "high | medium | low",
+          "fact": "不超过80字，只写已确认事实"
+        }
+      ],
+      "impact_assessment": {
+        "status": "positive | neutral | negative | mixed | unavailable",
+        "short_term": "不超过60字，说明可能的短期预期影响",
+        "medium_term": "不超过80字，说明对6–12个月经营逻辑的影响路径",
+        "industry": "不超过60字；无明确行业外溢则写无",
+        "summary": "不超过80字的综合事件判断"
+      },
+      "market_expectation": {
+        "surprise": "positive | neutral | negative | unknown",
+        "market_reaction": "仅根据输入判断市场可能如何理解，不预测涨跌幅",
+        "prepriced_risk": "说明是否可能已被计价；无法判断则写数据不足"
+      },
+      "follow_up_events": ["最多3项需要等待确认的公告、日期或经营结果"],
+      "risk_signals": ["最多3条由事件事实支持的风险信号"],
+      "watch_next": ["最多3项后续应跟踪的信息节点"],
+      "contradictions": ["不同来源或事件影响方向的真实矛盾；没有则为空数组"],
+      "data_limitations": ["新闻覆盖、来源或时间限制及其影响；没有则为空数组"]
+    }
+  }
+}
+'''

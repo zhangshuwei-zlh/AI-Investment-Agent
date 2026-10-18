@@ -1,4 +1,5 @@
-streamlit>=1.28.0
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
 requests>=2.31.0
 pandas>=2.0.3
 numpy>=1.24.3
@@ -8,7 +9,12 @@ yfinance>=0.2.18
 akshare>=1.11.0
 tushare>=1.3.0
 openai>=1.12.0
+# 单股研究状态机：负责任务编排、条件路由、重试与检查点。
+langgraph>=1.2,<2
+# prompts/ 下的提示词模板引擎，属于直接依赖，必须显式声明。
+jinja2>=3.1.0
 python-dotenv>=1.0.0
+tomli>=2.0.1; python_version < "3.11"
 pytz
 ta>=0.10.2
 reportlab>=4.0.0

@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "primary_intent": {
+    "dataset": "benchmarks/primary_intent_benchmark.jsonl",
+    "mode": "llm",
+    "samples": 6,
+    "exact_match": 0.0,
+    "failed_cases": [
+      {
+        "id": "P001",
+        "query": "PE是什么，茅台股票怎么样",
+        "expected": {
+          "is_multi_task": true,
+          "tasks": [
+            {
+              "intent": "investment_knowledge",
+              "entity": null
+            },
+            {
+              "intent": "investment_research",
+              "entity": "茅台"
+            }
+          ]
+        },
+        "actual": {
+          "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+        },
+        "passed": false
+      },
+      {
+        "id": "P002",
+        "query": "茅台经营怎么样，现在能买吗？",
+        "expected": {
+          "is_multi_task": false,
+          "tasks": [
+            {
+              "intent": "investment_research",
+              "entity": "茅台"
+            }
+          ]
+        },
+        "actual": {
+          "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+        },
+        "passed": false
+      },
+      {
+        "id": "P003",
+        "query": "解释一下 ROE，再研究一下 600519。",
+        "expected": {
+          "is_multi_task": true,
+          "tasks": [
+            {
+              "intent": "investment_knowledge",
+              "entity": null
+            },
+            {
+              "intent": "investment_research",
+              "entity": "600519"
+            }
+          ]
+        },
+        "actual": {
+          "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+        },
+        "passed": false
+      },
+      {
+        "id": "P004",
+        "query": "研究茅台，同时看看 A 股市场情绪。",
+        "expected": {
+          "is_multi_task": true,
+          "tasks": [
+            {
+              "intent": "investment_research",
+              "entity": "茅台"
+            },
+            {
+              "intent": "market_analysis",
+              "entity": null
+            }
+          ]
+        },
+        "actual": {
+          "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+        },
+        "passed": false
+      },
+      {
+        "id": "P005",
+        "query": "根据刚才报告，现在能买吗？",
+        "expected": {
+          "is_multi_task": false,
+          "tasks": [
+            {
+              "intent": "report_follow_up",
+              "entity": null
+            }
+          ]
+        },
+        "actual": {
+          "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+        },
+        "passed": false
+      },
+      {
+        "id": "P006",
+        "query": "我持有茅台，成本 1500，现在怎么办？",
+        "expected": {
+          "is_multi_task": false,
+          "tasks": [
+            {
+              "intent": "portfolio_management",
+              "entity": "茅台"
+            }
+          ]
+        },
+        "actual": {
+          "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+        },
+        "passed": false
+      }
+    ]
+  },
+  "intent": {
+    "dataset": "benchmarks/intent_benchmark_100.jsonl",
+    "mode": "llm",
+    "samples": 100,
+    "exact_match": 1.0,
+    "field_accuracy": {
+      "status": 1.0,
+      "intent": 1.0,
+      "sub_intents": 1.0,
+      "workflow": 1.0
+    },
+    "per_intent_accuracy": {
+      "investment_knowledge": 1.0,
+      "investment_research": 1.0,
+      "market_analysis": 1.0,
+      "portfolio_management": 1.0,
+      "unsupported": 1.0
+    },
+    "latency_ms": {
+      "mean": 7830.440744229945,
+      "p50": 10501.842749999923,
+      "p95": 10871.482124999602
+    },
+    "failed_cases": [],
+    "llm_metrics": {
+      "calls": 148,
+      "successful_calls": 0,
+      "latency_ms_mean": 5290.095286371549,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "calls_without_usage": 148
+    }
+  },
+  "intent_multitask": {
+    "dataset": "benchmarks/intent_multitask_benchmark.jsonl",
+    "mode": "llm",
+    "samples": 6,
+    "exact_match": 0.0,
+    "failed_cases": [
+      {
+        "id": "M001",
+        "expected": [
+          {
+            "intent": "investment_research",
+            "sub_intents": [
+              "comprehensive_research"
+            ],
+            "entity": "茅台"
+          },
+          {
+            "intent": "investment_knowledge",
+            "sub_intents": [],
+            "entity": null
+          }
+        ],
+        "actual": [
+          {
+            "intent": "clarification",
+            "sub_intents": [],
+            "entity": null
+          }
+        ],
+        "passed": false
+      },
+      {
+        "id": "M002",
+        "expected": [
+          {
+            "intent": "investment_research",
+            "sub_intents": [
+              "company_quality",
+              "entry_assessment"
+            ],
+            "entity": "茅台"
+          }
+        ],
+        "actual": [
+          {
+            "intent": "investment_research",
+            "sub_intents": [
+              "entry_assessment"
+            ],
+            "entity": "茅台"
+          }
+        ],
+        "passed": false
+      },
+      {
+        "id": "M003",
+        "expected": [
+          {
+            "intent": "investment_research",
+            "sub_intents": [
+              "comprehensive_research"
+            ],
+            "entity": "茅台"
+          },
+          {
+            "intent": "market_analysis",
+            "sub_intents": [],
+            "entity": null
+          }
+        ],
+        "actual": [
+          {
+            "intent": "clarification",
+            "sub_intents": [],
+            "entity": null
+          }
+        ],
+        "passed": false
+      },
+      {
+        "id": "M004",
+        "expected": [
+          {
+            "intent": "investment_knowledge",
+            "sub_intents": [],
+            "entity": null
+          },
+          {
+            "intent": "investment_research",
+            "sub_intents": [
+              "comprehensive_research"
+            ],
+            "entity": "600519"
+          }
+        ],
+        "actual": [
+          {
+            "intent": "clarification",
+            "sub_intents": [],
+            "entity": null
+          }
+        ],
+        "passed": false
+      },
+      {
+        "id": "M005",
+        "expected": [
+          {
+            "intent": "investment_research",
+            "sub_intents": [
+              "event_impact",
+              "trading_sentiment"
+            ],
+            "entity": "茅台"
+          }
+        ],
+        "actual": [
+          {
+            "intent": "investment_research",
+            "sub_intents": [
+              "trading_sentiment"
+            ],
+            "entity": "茅台"
+          }
+        ],
+        "passed": false
+      },
+      {
+        "id": "M006",
+        "expected": [
+          {
+            "intent": "investment_knowledge",
+            "sub_intents": [],
+            "entity": null
+          },
+          {
+            "intent": "investment_research",
+            "sub_intents": [
+              "comprehensive_research"
+            ],
+            "entity": "茅台"
+          }
+        ],
+        "actual": [
+          {
+            "intent": "clarification",
+            "sub_intents": [],
+            "entity": null
+          }
+        ],
+        "passed": false
+      }
+    ]
+  },
+  "memory": {
+    "dataset": "benchmarks/memory_benchmark.jsonl",
+    "samples": 5,
+    "recall_at": {
+      "1": 0.9,
+      "3": 1.0,
+      "5": 1.0
+    },
+    "mrr": 1.0,
+    "exact_order_rate": 1.0,
+    "failed_cases": []
+  }
+}

@@ -1,0 +1,6 @@
+{"id":"M001","query":"帮我分析茅台这个股票，并告诉我股票要怎么看。","expected_tasks":[{"intent":"investment_research","sub_intents":["comprehensive_research"],"entity":"茅台"},{"intent":"investment_knowledge","sub_intents":[],"entity":null}]}
+{"id":"M002","query":"茅台经营怎么样，现在能买吗？","expected_tasks":[{"intent":"investment_research","sub_intents":["company_quality","entry_assessment"],"entity":"茅台"}]}
+{"id":"M003","query":"研究茅台，同时看看 A 股市场情绪。","expected_tasks":[{"intent":"investment_research","sub_intents":["comprehensive_research"],"entity":"茅台"},{"intent":"market_analysis","sub_intents":[],"entity":null}]}
+{"id":"M004","query":"解释一下 ROE，再研究一下 600519。","expected_tasks":[{"intent":"investment_knowledge","sub_intents":[],"entity":null},{"intent":"investment_research","sub_intents":["comprehensive_research"],"entity":"600519"}]}
+{"id":"M005","query":"茅台最新公告影响大吗，交易情绪是否过热？","expected_tasks":[{"intent":"investment_research","sub_intents":["event_impact","trading_sentiment"],"entity":"茅台"}]}
+{"id":"M006","query":"PE是什么，茅台股票怎么样","expected_tasks":[{"intent":"investment_knowledge","sub_intents":[],"entity":null},{"intent":"investment_research","sub_intents":["comprehensive_research"],"entity":"茅台"}]}

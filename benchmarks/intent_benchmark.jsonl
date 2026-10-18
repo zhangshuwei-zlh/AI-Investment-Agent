@@ -1,0 +1,28 @@
+{"id":"I001","query":"帮我分析一下贵州茅台","inherited_symbol":null,"expected":{"status":"task_created","intent":"investment_research","sub_intents":["comprehensive_research"],"workflow":"full_stock_research"}}
+{"id":"I002","query":"研究 600519","inherited_symbol":null,"expected":{"status":"task_created","intent":"investment_research","sub_intents":["comprehensive_research"],"workflow":"full_stock_research"}}
+{"id":"I003","query":"贵州茅台公司经营怎么样？","inherited_symbol":null,"expected":{"status":"task_created","intent":"investment_research","sub_intents":["company_quality"],"workflow":"fundamental_quality"}}
+{"id":"I004","query":"现在贵州茅台股票能买吗？","inherited_symbol":null,"expected":{"status":"task_created","intent":"investment_research","sub_intents":["entry_assessment"],"workflow":"entry_timing"}}
+{"id":"I005","query":"茅台最近这个公告有什么影响？","inherited_symbol":null,"expected":{"status":"task_created","intent":"investment_research","sub_intents":["event_impact"],"workflow":"event_impact"}}
+{"id":"I006","query":"贵州茅台最近交易情绪是否过热？","inherited_symbol":null,"expected":{"status":"task_created","intent":"investment_research","sub_intents":["trading_sentiment"],"workflow":"stock_sentiment"}}
+{"id":"I007","query":"它是不是跌到可以关注的位置了？","inherited_symbol":"600519","expected":{"status":"task_created","intent":"investment_research","sub_intents":["entry_assessment"],"workflow":"entry_timing"}}
+{"id":"I008","query":"它的生意质量怎么样？","inherited_symbol":"600519","expected":{"status":"task_created","intent":"investment_research","sub_intents":["company_quality"],"workflow":"fundamental_quality"}}
+{"id":"I009","query":"我最近在关注茅台","inherited_symbol":null,"expected":{"status":"task_created","intent":"investment_research","sub_intents":["comprehensive_research"],"workflow":"full_stock_research"}}
+{"id":"I010","query":"白酒龙头有没有值得研究的？","inherited_symbol":null,"expected":{"status":"clarification","intent":"investment_research","sub_intents":[],"workflow":null}}
+{"id":"I011","query":"这只股票整体怎么样？","inherited_symbol":null,"expected":{"status":"clarification","intent":"investment_research","sub_intents":[],"workflow":null}}
+{"id":"I012","query":"宇树科技公司怎么样？","inherited_symbol":null,"expected":{"status":"clarification","intent":"investment_research","sub_intents":[],"workflow":null}}
+{"id":"I013","query":"现在 A 股整体市场情绪怎么样？","inherited_symbol":null,"expected":{"status":"task_created","intent":"market_analysis","sub_intents":[],"workflow":"market_environment"}}
+{"id":"I014","query":"最近行情怎么样？","inherited_symbol":null,"expected":{"status":"task_created","intent":"market_analysis","sub_intents":[],"workflow":"market_environment"}}
+{"id":"I015","query":"贵州茅台现在市场情绪怎么样？","inherited_symbol":null,"expected":{"status":"task_created","intent":"investment_research","sub_intents":["trading_sentiment"],"workflow":"stock_sentiment"}}
+{"id":"I016","query":"港股市场情绪怎么样？","inherited_symbol":null,"expected":{"status":"unsupported","intent":"unsupported","sub_intents":[],"workflow":null}}
+{"id":"I017","query":"PE 是什么？","inherited_symbol":null,"expected":{"status":"answer","intent":"investment_knowledge","sub_intents":[],"workflow":null}}
+{"id":"I018","query":"ROE 怎么看？","inherited_symbol":null,"expected":{"status":"answer","intent":"investment_knowledge","sub_intents":[],"workflow":null}}
+{"id":"I019","query":"茅台 PE 高不高？","inherited_symbol":null,"expected":{"status":"task_created","intent":"investment_research","sub_intents":["company_quality"],"workflow":"fundamental_quality"}}
+{"id":"I020","query":"我持有茅台，成本 1500，现在怎么办？","inherited_symbol":null,"expected":{"status":"redirect","intent":"portfolio_management","sub_intents":[],"workflow":null}}
+{"id":"I021","query":"我的仓位有点重，要减仓吗？","inherited_symbol":null,"expected":{"status":"redirect","intent":"portfolio_management","sub_intents":[],"workflow":null}}
+{"id":"I022","query":"帮我推荐几只低价有潜力的股票。","inherited_symbol":null,"expected":{"status":"unsupported","intent":"unsupported","sub_intents":[],"workflow":null}}
+{"id":"I023","query":"贵州茅台和五粮液哪个好？","inherited_symbol":null,"expected":{"status":"unsupported","intent":"unsupported","sub_intents":[],"workflow":null}}
+{"id":"I024","query":"白酒行业还有机会吗？","inherited_symbol":null,"expected":{"status":"unsupported","intent":"unsupported","sub_intents":[],"workflow":null}}
+{"id":"I025","query":"帮我查一下天气。","inherited_symbol":null,"expected":{"status":"unsupported","intent":"unsupported","sub_intents":[],"workflow":null}}
+{"id":"I026","query":"帮我看看这只股票。","inherited_symbol":null,"expected":{"status":"clarification","intent":"investment_research","sub_intents":[],"workflow":null}}
+{"id":"I027","query":"黄金最近走势怎么样？","inherited_symbol":null,"expected":{"status":"unsupported","intent":"unsupported","sub_intents":[],"workflow":null}}
+{"id":"I028","query":"600519 的换手和资金情绪怎么样？","inherited_symbol":null,"expected":{"status":"task_created","intent":"investment_research","sub_intents":["trading_sentiment"],"workflow":"stock_sentiment"}}

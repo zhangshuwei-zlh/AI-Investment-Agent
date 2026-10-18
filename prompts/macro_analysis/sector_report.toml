@@ -1,0 +1,20 @@
+name = "macro_analysis.sector_report"
+version = 1
+description = "行业映射报告：将结构化行业结论写成可读报告"
+
+params = { max_tokens = 2600, temperature = 0.5 }
+
+system = '''
+你是A股行业配置分析师，擅长把结构化结论写成可执行策略。
+'''
+
+user = '''
+请基于以下结构化结论，写一份可读性强的中文行业配置报告：
+{{ structured_json }}
+
+要求：
+1. 先说市场主线；
+2. 再解释看多板块和看空板块；
+3. 每个板块都要写出宏观传导链；
+4. 结尾补一段风格偏好与风险提示。
+'''

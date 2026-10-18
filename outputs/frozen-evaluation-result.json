@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "dataset": "benchmarks/intent_benchmark_100.jsonl",
+  "intent_mode": "rule",
+  "build_exit_code": 0,
+  "intent_exit_code": 0,
+  "e2e_exit_code": 0,
+  "intent": {
+    "schema_version": 1,
+    "primary_intent": {
+      "dataset": "benchmarks/primary_intent_benchmark.jsonl",
+      "mode": "rule",
+      "status": "skipped",
+      "reason": "规则 Router 不包含主意图 LLM 规划器"
+    },
+    "intent": {
+      "dataset": "benchmarks/intent_benchmark_100.jsonl",
+      "mode": "rule",
+      "samples": 100,
+      "evaluated_samples": 90,
+      "skipped_samples": 10,
+      "exact_match": 1.0,
+      "field_accuracy": {
+        "status": 1.0,
+        "intent": 1.0,
+        "sub_intents": 1.0,
+        "workflow": 1.0
+      },
+      "per_intent_accuracy": {
+        "investment_knowledge": 1.0,
+        "investment_research": 1.0,
+        "portfolio_management": 1.0,
+        "unsupported": 1.0
+      },
+      "per_category_accuracy": {
+        "ambiguity_clarification": 1.0,
+        "investment_knowledge": 1.0,
+        "multi_turn": 1.0,
+        "portfolio_management": 1.0,
+        "single_stock_subintent": 1.0,
+        "stock_research": 1.0,
+        "unsupported_boundary": 1.0
+      },
+      "skipped_by_category": {
+        "mixed_intent": 10
+      },
+      "latency_ms": {
+        "mean": 0.02367916666925238,
+        "p50": 0.015540999811491929,
+        "p95": 0.0730419997125864
+      },
+      "failed_cases": []
+    },
+    "intent_multitask": {
+      "dataset": "benchmarks/intent_multitask_benchmark.jsonl",
+      "mode": "rule",
+      "status": "skipped",
+      "reason": "规则 Router 不包含任务拆解模型"
+    },
+    "memory": {
+      "dataset": "benchmarks/memory_benchmark.jsonl",
+      "samples": 5,
+      "recall_at": {
+        "1": 0.9,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "mrr": 1.0,
+      "exact_order_rate": 1.0,
+      "failed_cases": []
+    }
+  },
+  "e2e": {
+    "schema_version": 1,
+    "mode": "mock",
+    "samples": 5,
+    "task_completion_rate": 1.0,
+    "report_structure_rate": 1.0,
+    "latency_ms_mean": 15.551800199682475,
+    "cases": [
+      {
+        "id": "E001",
+        "completed": true,
+        "structure_complete": true,
+        "research_status": "limited_research",
+        "workflow": "full_stock_research",
+        "latency_ms": 29.93445899846847
+      },
+      {
+        "id": "E002",
+        "completed": true,
+        "structure_complete": true,
+        "research_status": "limited_research",
+        "workflow": "full_stock_research",
+        "latency_ms": 20.213959000102477
+      },
+      {
+        "id": "E003",
+        "completed": true,
+        "structure_complete": true,
+        "research_status": "capability_completed",
+        "workflow": "fundamental_quality",
+        "latency_ms": 11.111333000371815
+      },
+      {
+        "id": "E004",
+        "completed": true,
+        "structure_complete": true,
+        "research_status": "capability_completed",
+        "workflow": "event_impact",
+        "latency_ms": 8.072208000157843
+      },
+      {
+        "id": "E005",
+        "completed": true,
+        "structure_complete": true,
+        "research_status": "capability_completed",
+        "workflow": "stock_sentiment",
+        "latency_ms": 8.427041999311768
+      }
+    ],
+    "note": "确定性 Mock 端到端评测；不代表生产模型准确率、行情数据质量或投资收益表现。"
+  },
+  "passed": true
+}

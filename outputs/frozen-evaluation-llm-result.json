@@ -1,0 +1,686 @@
+{
+  "schema_version": 1,
+  "dataset": "benchmarks/intent_benchmark_100.jsonl",
+  "intent_mode": "llm",
+  "build_exit_code": 0,
+  "intent_exit_code": 0,
+  "e2e_exit_code": 0,
+  "intent": {
+    "schema_version": 1,
+    "primary_intent": {
+      "dataset": "benchmarks/primary_intent_benchmark.jsonl",
+      "mode": "llm",
+      "samples": 6,
+      "exact_match": 0.0,
+      "failed_cases": [
+        {
+          "id": "P001",
+          "query": "PE是什么，茅台股票怎么样",
+          "expected": {
+            "is_multi_task": true,
+            "tasks": [
+              {
+                "intent": "investment_knowledge",
+                "entity": null
+              },
+              {
+                "intent": "investment_research",
+                "entity": "茅台"
+              }
+            ]
+          },
+          "actual": {
+            "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+          },
+          "passed": false
+        },
+        {
+          "id": "P002",
+          "query": "茅台经营怎么样，现在能买吗？",
+          "expected": {
+            "is_multi_task": false,
+            "tasks": [
+              {
+                "intent": "investment_research",
+                "entity": "茅台"
+              }
+            ]
+          },
+          "actual": {
+            "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+          },
+          "passed": false
+        },
+        {
+          "id": "P003",
+          "query": "解释一下 ROE，再研究一下 600519。",
+          "expected": {
+            "is_multi_task": true,
+            "tasks": [
+              {
+                "intent": "investment_knowledge",
+                "entity": null
+              },
+              {
+                "intent": "investment_research",
+                "entity": "600519"
+              }
+            ]
+          },
+          "actual": {
+            "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+          },
+          "passed": false
+        },
+        {
+          "id": "P004",
+          "query": "研究茅台，同时看看 A 股市场情绪。",
+          "expected": {
+            "is_multi_task": true,
+            "tasks": [
+              {
+                "intent": "investment_research",
+                "entity": "茅台"
+              },
+              {
+                "intent": "market_analysis",
+                "entity": null
+              }
+            ]
+          },
+          "actual": {
+            "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+          },
+          "passed": false
+        },
+        {
+          "id": "P005",
+          "query": "根据刚才报告，现在能买吗？",
+          "expected": {
+            "is_multi_task": false,
+            "tasks": [
+              {
+                "intent": "report_follow_up",
+                "entity": null
+              }
+            ]
+          },
+          "actual": {
+            "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+          },
+          "passed": false
+        },
+        {
+          "id": "P006",
+          "query": "我持有茅台，成本 1500，现在怎么办？",
+          "expected": {
+            "is_multi_task": false,
+            "tasks": [
+              {
+                "intent": "portfolio_management",
+                "entity": "茅台"
+              }
+            ]
+          },
+          "actual": {
+            "error": "LLMCallError: 结构化输出解析失败：API调用失败: https://ccll.xyz/v1: Connection error. | https://ccll.xyz/v1: Connection error. | https://ai.kunkun.chat/v1: Connection error. | https://shu26.cfd/v1: Connection error."
+          },
+          "passed": false
+        }
+      ]
+    },
+    "intent": {
+      "dataset": "benchmarks/intent_benchmark_100.jsonl",
+      "mode": "llm",
+      "samples": 100,
+      "evaluated_samples": 100,
+      "skipped_samples": 0,
+      "exact_match": 0.9,
+      "field_accuracy": {
+        "status": 1.0,
+        "intent": 0.9888888888888889,
+        "sub_intents": 1.0,
+        "workflow": 1.0
+      },
+      "per_intent_accuracy": {
+        "investment_knowledge": 1.0,
+        "investment_research": 0.9833333333333333,
+        "multi_task": 0.1,
+        "portfolio_management": 1.0,
+        "unsupported": 1.0
+      },
+      "per_category_accuracy": {
+        "ambiguity_clarification": 0.8,
+        "investment_knowledge": 1.0,
+        "mixed_intent": 0.1,
+        "multi_turn": 1.0,
+        "portfolio_management": 1.0,
+        "single_stock_subintent": 1.0,
+        "stock_research": 1.0,
+        "unsupported_boundary": 1.0
+      },
+      "skipped_by_category": {},
+      "latency_ms": {
+        "mean": 7464.865086660102,
+        "p50": 10523.305583001274,
+        "p95": 11010.836499999641
+      },
+      "failed_cases": [
+        {
+          "id": "I100090",
+          "query": "最近有什么值得研究的吗？",
+          "expected": {
+            "status": "clarification",
+            "intent": "investment_research",
+            "sub_intents": [],
+            "workflow": null,
+            "entity": null
+          },
+          "actual": {
+            "status": "clarification",
+            "intent": "clarification",
+            "sub_intents": [],
+            "workflow": null,
+            "entity": null
+          },
+          "passed": false
+        },
+        {
+          "id": "I100091",
+          "query": "解释一下 PE，再研究茅台",
+          "expected": {
+            "tasks": [
+              {
+                "intent": "investment_knowledge",
+                "sub_intents": [],
+                "entity": null
+              },
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "comprehensive_research"
+                ],
+                "entity": "茅台"
+              }
+            ]
+          },
+          "actual": {
+            "tasks": [
+              {
+                "intent": "clarification",
+                "sub_intents": [],
+                "entity": null
+              }
+            ]
+          },
+          "passed": false
+        },
+        {
+          "id": "I100092",
+          "query": "研究 600519，同时看看 A 股市场情绪",
+          "expected": {
+            "tasks": [
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "comprehensive_research"
+                ],
+                "entity": "600519"
+              },
+              {
+                "intent": "market_analysis",
+                "sub_intents": [],
+                "entity": null
+              }
+            ]
+          },
+          "actual": {
+            "tasks": [
+              {
+                "intent": "clarification",
+                "sub_intents": [],
+                "entity": null
+              }
+            ]
+          },
+          "passed": false
+        },
+        {
+          "id": "I100093",
+          "query": "茅台经营怎么样，现在能买吗？",
+          "expected": {
+            "tasks": [
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "company_quality",
+                  "entry_assessment"
+                ],
+                "entity": "茅台"
+              }
+            ]
+          },
+          "actual": {
+            "tasks": [
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "entry_assessment"
+                ],
+                "entity": "茅台"
+              }
+            ]
+          },
+          "passed": false
+        },
+        {
+          "id": "I100094",
+          "query": "解释 ROE，再分析宁德时代",
+          "expected": {
+            "tasks": [
+              {
+                "intent": "investment_knowledge",
+                "sub_intents": [],
+                "entity": null
+              },
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "comprehensive_research"
+                ],
+                "entity": "宁德时代"
+              }
+            ]
+          },
+          "actual": {
+            "tasks": [
+              {
+                "intent": "clarification",
+                "sub_intents": [],
+                "entity": null
+              }
+            ]
+          },
+          "passed": false
+        },
+        {
+          "id": "I100095",
+          "query": "看看五粮液公告，并解释什么是 PE",
+          "expected": {
+            "tasks": [
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "event_impact"
+                ],
+                "entity": "五粮液"
+              },
+              {
+                "intent": "investment_knowledge",
+                "sub_intents": [],
+                "entity": null
+              }
+            ]
+          },
+          "actual": {
+            "tasks": [
+              {
+                "intent": "clarification",
+                "sub_intents": [],
+                "entity": null
+              }
+            ]
+          },
+          "passed": false
+        },
+        {
+          "id": "I100096",
+          "query": "研究比亚迪，顺便看看 A 股行情",
+          "expected": {
+            "tasks": [
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "comprehensive_research"
+                ],
+                "entity": "比亚迪"
+              },
+              {
+                "intent": "market_analysis",
+                "sub_intents": [],
+                "entity": null
+              }
+            ]
+          },
+          "actual": {
+            "tasks": [
+              {
+                "intent": "clarification",
+                "sub_intents": [],
+                "entity": null
+              }
+            ]
+          },
+          "passed": false
+        },
+        {
+          "id": "I100097",
+          "query": "先讲讲现金流，再看看平安银行",
+          "expected": {
+            "tasks": [
+              {
+                "intent": "investment_knowledge",
+                "sub_intents": [],
+                "entity": null
+              },
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "comprehensive_research"
+                ],
+                "entity": "平安银行"
+              }
+            ]
+          },
+          "actual": {
+            "tasks": [
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "company_quality"
+                ],
+                "entity": "平安银行"
+              }
+            ]
+          },
+          "passed": false
+        },
+        {
+          "id": "I100099",
+          "query": "看看东方财富的经营和最近公告",
+          "expected": {
+            "tasks": [
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "company_quality",
+                  "event_impact"
+                ],
+                "entity": "东方财富"
+              }
+            ]
+          },
+          "actual": {
+            "tasks": [
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "event_impact"
+                ],
+                "entity": "东方财富"
+              }
+            ]
+          },
+          "passed": false
+        },
+        {
+          "id": "I100100",
+          "query": "研究隆基绿能，同时解释一下 ROE",
+          "expected": {
+            "tasks": [
+              {
+                "intent": "investment_research",
+                "sub_intents": [
+                  "comprehensive_research"
+                ],
+                "entity": "隆基绿能"
+              },
+              {
+                "intent": "investment_knowledge",
+                "sub_intents": [],
+                "entity": null
+              }
+            ]
+          },
+          "actual": {
+            "tasks": [
+              {
+                "intent": "clarification",
+                "sub_intents": [],
+                "entity": null
+              }
+            ]
+          },
+          "passed": false
+        }
+      ],
+      "llm_metrics": {
+        "calls": 140,
+        "successful_calls": 0,
+        "latency_ms_mean": 5331.098956192792,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls_without_usage": 140
+      }
+    },
+    "intent_multitask": {
+      "dataset": "benchmarks/intent_multitask_benchmark.jsonl",
+      "mode": "llm",
+      "samples": 6,
+      "exact_match": 0.0,
+      "failed_cases": [
+        {
+          "id": "M001",
+          "expected": [
+            {
+              "intent": "investment_research",
+              "sub_intents": [
+                "comprehensive_research"
+              ],
+              "entity": "茅台"
+            },
+            {
+              "intent": "investment_knowledge",
+              "sub_intents": [],
+              "entity": null
+            }
+          ],
+          "actual": [
+            {
+              "intent": "clarification",
+              "sub_intents": [],
+              "entity": null
+            }
+          ],
+          "passed": false
+        },
+        {
+          "id": "M002",
+          "expected": [
+            {
+              "intent": "investment_research",
+              "sub_intents": [
+                "company_quality",
+                "entry_assessment"
+              ],
+              "entity": "茅台"
+            }
+          ],
+          "actual": [
+            {
+              "intent": "investment_research",
+              "sub_intents": [
+                "entry_assessment"
+              ],
+              "entity": "茅台"
+            }
+          ],
+          "passed": false
+        },
+        {
+          "id": "M003",
+          "expected": [
+            {
+              "intent": "investment_research",
+              "sub_intents": [
+                "comprehensive_research"
+              ],
+              "entity": "茅台"
+            },
+            {
+              "intent": "market_analysis",
+              "sub_intents": [],
+              "entity": null
+            }
+          ],
+          "actual": [
+            {
+              "intent": "clarification",
+              "sub_intents": [],
+              "entity": null
+            }
+          ],
+          "passed": false
+        },
+        {
+          "id": "M004",
+          "expected": [
+            {
+              "intent": "investment_knowledge",
+              "sub_intents": [],
+              "entity": null
+            },
+            {
+              "intent": "investment_research",
+              "sub_intents": [
+                "comprehensive_research"
+              ],
+              "entity": "600519"
+            }
+          ],
+          "actual": [
+            {
+              "intent": "clarification",
+              "sub_intents": [],
+              "entity": null
+            }
+          ],
+          "passed": false
+        },
+        {
+          "id": "M005",
+          "expected": [
+            {
+              "intent": "investment_research",
+              "sub_intents": [
+                "event_impact",
+                "trading_sentiment"
+              ],
+              "entity": "茅台"
+            }
+          ],
+          "actual": [
+            {
+              "intent": "investment_research",
+              "sub_intents": [
+                "trading_sentiment"
+              ],
+              "entity": "茅台"
+            }
+          ],
+          "passed": false
+        },
+        {
+          "id": "M006",
+          "expected": [
+            {
+              "intent": "investment_knowledge",
+              "sub_intents": [],
+              "entity": null
+            },
+            {
+              "intent": "investment_research",
+              "sub_intents": [
+                "comprehensive_research"
+              ],
+              "entity": "茅台"
+            }
+          ],
+          "actual": [
+            {
+              "intent": "clarification",
+              "sub_intents": [],
+              "entity": null
+            }
+          ],
+          "passed": false
+        }
+      ]
+    },
+    "memory": {
+      "dataset": "benchmarks/memory_benchmark.jsonl",
+      "samples": 5,
+      "recall_at": {
+        "1": 0.9,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "mrr": 1.0,
+      "exact_order_rate": 1.0,
+      "failed_cases": []
+    }
+  },
+  "e2e": {
+    "schema_version": 1,
+    "mode": "mock",
+    "samples": 5,
+    "task_completion_rate": 1.0,
+    "report_structure_rate": 1.0,
+    "latency_ms_mean": 14.663641799779725,
+    "cases": [
+      {
+        "id": "E001",
+        "completed": true,
+        "structure_complete": true,
+        "research_status": "limited_research",
+        "workflow": "full_stock_research",
+        "latency_ms": 24.734124999667984
+      },
+      {
+        "id": "E002",
+        "completed": true,
+        "structure_complete": true,
+        "research_status": "limited_research",
+        "workflow": "full_stock_research",
+        "latency_ms": 20.476749999943422
+      },
+      {
+        "id": "E003",
+        "completed": true,
+        "structure_complete": true,
+        "research_status": "capability_completed",
+        "workflow": "fundamental_quality",
+        "latency_ms": 11.510042000736576
+      },
+      {
+        "id": "E004",
+        "completed": true,
+        "structure_complete": true,
+        "research_status": "capability_completed",
+        "workflow": "event_impact",
+        "latency_ms": 8.509249999406165
+      },
+      {
+        "id": "E005",
+        "completed": true,
+        "structure_complete": true,
+        "research_status": "capability_completed",
+        "workflow": "stock_sentiment",
+        "latency_ms": 8.08804199914448
+      }
+    ],
+    "note": "确定性 Mock 端到端评测；不代表生产模型准确率、行情数据质量或投资收益表现。"
+  },
+  "passed": true
+}

@@ -1,0 +1,199 @@
+"""
+智瞰龙虎AI分析师集群
+专注于龙虎榜数据的多维度分析
+"""
+
+from stock_platform.infrastructure.llm.deepseek_client import DeepSeekClient
+from typing import Dict, Any, List
+import time
+from stock_platform.infrastructure.configuration import runtime as config
+import prompts
+
+
+class LonghubangAgents:
+    """龙虎榜AI分析师集合"""
+    
+    def __init__(self, model=None):
+        self.model = model or config.DEFAULT_MODEL_NAME
+        self.deepseek_client = DeepSeekClient(model=self.model)
+        print(f"[智瞰龙虎] AI分析师系统初始化 (模型: {self.model})")
+    
+    def youzi_behavior_analyst(self, longhubang_data: str, summary: Dict) -> Dict[str, Any]:
+        """
+        游资行为分析师 - 分析游资操作特征和意图
+        
+        职责：
+        - 识别活跃游资及其操作风格
+        - 分析游资席位的进出特征
+        - 研判游资对个股的态度
+        """
+        print("🎯 游资行为分析师正在分析...")
+        time.sleep(1)
+        
+        top_youzi = list(summary.get('top_youzi', {}).items())[:15]
+        messages, params = prompts.render(
+            "longhubang.youzi_behavior",
+            summary=summary, top_youzi=top_youzi, data=longhubang_data)
+        analysis = self.deepseek_client.call_api(messages, **params)
+        
+        print("  ✓ 游资行为分析师分析完成")
+        
+        return {
+            "agent_name": "游资行为分析师",
+            "agent_role": "分析游资操作特征、意图和目标股票",
+            "analysis": analysis,
+            "focus_areas": ["游资画像", "操作风格", "目标股票", "进出节奏", "题材偏好"],
+            "timestamp": time.strftime("%Y-%m-%d %H:%M:%S")
+        }
+    
+    def stock_potential_analyst(self, longhubang_data: str, summary: Dict) -> Dict[str, Any]:
+        """
+        个股潜力分析师 - 从龙虎榜数据挖掘潜力股
+        
+        职责：
+        - 分析上榜股票的资金动向
+        - 评估股票的上涨潜力
+        - 识别次日大概率上涨的股票
+        """
+        print("📈 个股潜力分析师正在分析...")
+        time.sleep(1)
+        
+        messages, params = prompts.render(
+            "longhubang.stock_potential",
+            summary=summary, top_stocks=summary.get('top_stocks', [])[:20],
+            data=longhubang_data)
+        analysis = self.deepseek_client.call_api(messages, **params)
+        
+        print("  ✓ 个股潜力分析师分析完成")
+        
+        return {
+            "agent_name": "个股潜力分析师",
+            "agent_role": "挖掘次日大概率上涨的潜力股票",
+            "analysis": analysis,
+            "focus_areas": ["潜力股挖掘", "资金流向", "技术形态", "题材概念", "操作策略"],
+            "timestamp": time.strftime("%Y-%m-%d %H:%M:%S")
+        }
+    
+    def theme_tracker_analyst(self, longhubang_data: str, summary: Dict) -> Dict[str, Any]:
+        """
+        题材追踪分析师 - 分析龙虎榜中的热点题材
+        
+        职责：
+        - 识别当前热点题材和概念
+        - 分析题材的炒作周期
+        - 预判题材的持续性
+        """
+        print("🔥 题材追踪分析师正在分析...")
+        time.sleep(1)
+        
+        messages, params = prompts.render(
+            "longhubang.theme_tracker",
+            summary=summary,
+            hot_concepts=list(summary.get('hot_concepts', {}).items())[:20],
+            data=longhubang_data)
+        analysis = self.deepseek_client.call_api(messages, **params)
+        
+        print("  ✓ 题材追踪分析师分析完成")
+        
+        return {
+            "agent_name": "题材追踪分析师",
+            "agent_role": "识别热点题材，分析炒作周期，预判轮动方向",
+            "analysis": analysis,
+            "focus_areas": ["热点题材", "炒作周期", "龙头梯队", "题材轮动", "风险评估"],
+            "timestamp": time.strftime("%Y-%m-%d %H:%M:%S")
+        }
+    
+    def risk_control_specialist(self, longhubang_data: str, summary: Dict) -> Dict[str, Any]:
+        """
+        风险控制专家 - 识别龙虎榜中的风险信号
+        
+        职责：
+        - 识别高风险股票和陷阱
+        - 分析游资出货信号
+        - 提供风险管理建议
+        """
+        print("⚠️ 风险控制专家正在分析...")
+        time.sleep(1)
+        
+        messages, params = prompts.render(
+            "longhubang.risk_control", summary=summary, data=longhubang_data)
+        analysis = self.deepseek_client.call_api(messages, **params)
+        
+        print("  ✓ 风险控制专家分析完成")
+        
+        return {
+            "agent_name": "风险控制专家",
+            "agent_role": "识别高风险股票、游资出货信号和市场陷阱",
+            "analysis": analysis,
+            "focus_areas": ["高风险股票", "出货信号", "资金陷阱", "题材风险", "风险管理"],
+            "timestamp": time.strftime("%Y-%m-%d %H:%M:%S")
+        }
+    
+    def chief_strategist(self, all_analyses: List[Dict]) -> Dict[str, Any]:
+        """
+        首席策略师 - 综合所有分析师的意见，给出最终投资建议
+        
+        职责：
+        - 整合多维度分析结果
+        - 给出最终推荐股票清单
+        - 提供具体操作策略
+        """
+        print("👔 首席策略师正在综合分析...")
+        time.sleep(1)
+        
+        messages, params = prompts.render(
+            "longhubang.chief_strategist", analyses=all_analyses)
+        analysis = self.deepseek_client.call_api(messages, **params)
+        
+        print("  ✓ 首席策略师分析完成")
+        
+        return {
+            "agent_name": "首席策略师",
+            "agent_role": "综合多维度分析，给出最终投资建议和推荐股票清单",
+            "analysis": analysis,
+            "focus_areas": ["综合研判", "推荐股票", "风险警示", "热点题材", "操作策略"],
+            "timestamp": time.strftime("%Y-%m-%d %H:%M:%S")
+        }
+
+
+# 测试函数
+if __name__ == "__main__":
+    print("=" * 60)
+    print("测试智瞰龙虎AI分析师系统")
+    print("=" * 60)
+    
+    # 创建模拟数据
+    test_summary = {
+        'total_records': 150,
+        'total_stocks': 50,
+        'total_youzi': 30,
+        'total_buy_amount': 500000000,
+        'total_sell_amount': 200000000,
+        'total_net_inflow': 300000000,
+        'top_youzi': {
+            '92科比': 14455321,
+            '赵老哥': 12000000,
+            '章盟主': 10000000
+        },
+        'top_stocks': [
+            {'code': '001337', 'name': '四川黄金', 'net_inflow': 14455321}
+        ],
+        'hot_concepts': {
+            '黄金概念': 10,
+            '新能源': 8,
+            'ChatGPT': 7
+        }
+    }
+    
+    test_data = """
+【详细交易记录 TOP50】
+92科比 | 四川黄金(001337) | 买入:14,470,401 卖出:15,080 净流入:14,455,321 | 日期:2023-03-22
+"""
+    
+    agents = LonghubangAgents()
+    
+    # 测试游资行为分析师
+    print("\n测试游资行为分析师...")
+    result = agents.youzi_behavior_analyst(test_data, test_summary)
+    print(f"分析师: {result['agent_name']}")
+    print(f"分析内容长度: {len(result['analysis'])} 字符")

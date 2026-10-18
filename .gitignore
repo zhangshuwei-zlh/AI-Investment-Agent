@@ -1,12 +1,48 @@
+# ===== 环境与密钥 =====
+.env
+.env.local
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+/venv
+TradEnv/
+
+# ===== 数据库 =====
+# 这些库存放运行期产生的真实数据（分析记录、持仓、监控状态），
+# 属于用户数据而非代码，不应进版本控制
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+/data/
+
+# ===== 运行期产物 =====
+*.log
+/verify_agents_cache.json
+/risk_data_debug_output.txt
+/monitor_schedule_config.json
+__pycache__/
 /*.rar
+/.stm.pid
+
+# ===== 独立前端 =====
+/frontend/node_modules/
+/frontend/dist/
+/frontend/*.tsbuildinfo
+
+# ===== 编辑器与工具 =====
+/.cursor
+/.reasonix
+/.codegraph
+/openspec
+.DS_Store
+
+# ===== 历史遗留的临时测试脚本 =====
 /test_akshare.py
 /test_fixed.py
 /test_pdf_export.py
 /test_pe_pb.py
-/venv
-/__pycache__
-# 环境变量文件
-.env
-/.cursor
-/openspec
-TradEnv/
